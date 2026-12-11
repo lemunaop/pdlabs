@@ -1,0 +1,88 @@
+flowchart TD
+  %% arrows point from a service to what it depends on
+  subgraph biz["Customer-facing business services"]
+    b_online_checkout(["Online Checkout"])
+    b_customer_sign_in_and_accounts(["Customer Sign-in and Accounts"])
+    b_product_search_and_discovery(["Product Search and Discovery"])
+    b_security_monitoring(["Security Monitoring"])
+    b_release_and_delivery(["Release and Delivery"])
+  end
+  subgraph g_customerexperience["Customer Experience"]
+    n_checkout_api["Checkout API<br/>Tier 1"]
+    n_web_storefront["Web Storefront<br/>Tier 1"]
+    n_search["Search<br/>Tier 2"]
+    n_mobile_backend["Mobile Backend<br/>Tier 1"]
+  end
+  subgraph g_platform["Platform"]
+    n_auth_service["Auth Service<br/>Tier 1"]
+    n_payments_gateway["Payments Gateway<br/>Tier 1"]
+    n_message_queue["Message Queue<br/>Tier 2"]
+    n_kubernetes_cluster["Kubernetes Cluster<br/>Tier 2"]
+  end
+  subgraph g_data["Data"]
+    n_primary_database["Primary Database<br/>Tier 1"]
+    n_data_pipeline["Data Pipeline<br/>Tier 2"]
+    n_cache_layer["Cache Layer<br/>Tier 2"]
+  end
+  subgraph g_networkedge["Network & Edge"]
+    n_cdn["CDN<br/>Tier 1"]
+    n_load_balancers["Load Balancers<br/>Tier 1"]
+    n_dns["DNS<br/>Tier 1"]
+    n_vpn_gateway["VPN Gateway<br/>Tier 2"]
+  end
+  subgraph g_securityops["Security & Ops"]
+    n_siem["SIEM<br/>Tier 2"]
+    n_endpoint_protection["Endpoint Protection<br/>Tier 3"]
+    n_ci_cd_pipeline["CI/CD Pipeline<br/>Tier 3"]
+  end
+  b_online_checkout --> n_web_storefront
+  b_online_checkout --> n_checkout_api
+  b_online_checkout --> n_payments_gateway
+  b_online_checkout --> n_auth_service
+  b_customer_sign_in_and_accounts --> n_auth_service
+  b_customer_sign_in_and_accounts --> n_mobile_backend
+  b_customer_sign_in_and_accounts --> n_cache_layer
+  b_product_search_and_discovery --> n_search
+  b_product_search_and_discovery --> n_data_pipeline
+  b_product_search_and_discovery --> n_cdn
+  b_security_monitoring --> n_siem
+  b_security_monitoring --> n_endpoint_protection
+  b_security_monitoring --> n_vpn_gateway
+  b_release_and_delivery --> n_ci_cd_pipeline
+  b_release_and_delivery --> n_kubernetes_cluster
+  n_checkout_api --> n_payments_gateway
+  n_checkout_api --> n_primary_database
+  n_checkout_api --> n_cache_layer
+  n_checkout_api --> n_auth_service
+  n_web_storefront --> n_search
+  n_web_storefront --> n_cdn
+  n_web_storefront --> n_checkout_api
+  n_web_storefront --> n_load_balancers
+  n_search --> n_primary_database
+  n_search --> n_data_pipeline
+  n_mobile_backend --> n_auth_service
+  n_mobile_backend --> n_checkout_api
+  n_mobile_backend --> n_load_balancers
+  n_auth_service --> n_primary_database
+  n_auth_service --> n_cache_layer
+  n_payments_gateway --> n_message_queue
+  n_payments_gateway --> n_primary_database
+  n_message_queue --> n_kubernetes_cluster
+  n_kubernetes_cluster --> n_dns
+  n_data_pipeline --> n_message_queue
+  n_data_pipeline --> n_primary_database
+  n_cache_layer --> n_kubernetes_cluster
+  n_cdn --> n_dns
+  n_load_balancers --> n_dns
+  n_vpn_gateway --> n_dns
+  n_siem --> n_message_queue
+  n_endpoint_protection --> n_siem
+  n_ci_cd_pipeline --> n_kubernetes_cluster
+  classDef t1 fill:#12301f,stroke:#35d487,color:#e8eef6
+  classDef t2 fill:#33270b,stroke:#f6bd3b,color:#e8eef6
+  classDef t3 fill:#1d2a3d,stroke:#8c9bb0,color:#e8eef6
+  classDef bz fill:#0f2540,stroke:#5fb0ff,color:#e8eef6
+  class n_checkout_api,n_payments_gateway,n_auth_service,n_primary_database,n_web_storefront,n_mobile_backend,n_dns,n_load_balancers,n_cdn t1
+  class n_search,n_message_queue,n_kubernetes_cluster,n_data_pipeline,n_cache_layer,n_vpn_gateway,n_siem t2
+  class n_endpoint_protection,n_ci_cd_pipeline t3
+  class b_online_checkout,b_customer_sign_in_and_accounts,b_product_search_and_discovery,b_security_monitoring,b_release_and_delivery bz

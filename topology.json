@@ -1,0 +1,364 @@
+{
+  "note": "Fictional services for a NOC status board. Edges read: dependent -> supporting.",
+  "services": [
+    {
+      "name": "Checkout API",
+      "group": "Customer Experience",
+      "tier": 1,
+      "owner": "Digital Commerce Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Customer-facing checkout and order submission API",
+      "depends_on": [
+        "Payments Gateway",
+        "Primary Database",
+        "Cache Layer",
+        "Auth Service"
+      ],
+      "needed_by": [
+        "Mobile Backend",
+        "Web Storefront"
+      ],
+      "business_services": [
+        "Online Checkout"
+      ]
+    },
+    {
+      "name": "Payments Gateway",
+      "group": "Platform",
+      "tier": 1,
+      "owner": "Platform Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Card and wallet payment authorization",
+      "depends_on": [
+        "Message Queue",
+        "Primary Database"
+      ],
+      "needed_by": [
+        "Checkout API"
+      ],
+      "business_services": [
+        "Online Checkout"
+      ]
+    },
+    {
+      "name": "Auth Service",
+      "group": "Platform",
+      "tier": 1,
+      "owner": "Platform Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Sign-in, tokens and session management",
+      "depends_on": [
+        "Primary Database",
+        "Cache Layer"
+      ],
+      "needed_by": [
+        "Checkout API",
+        "Mobile Backend"
+      ],
+      "business_services": [
+        "Customer Sign-in and Accounts",
+        "Online Checkout"
+      ]
+    },
+    {
+      "name": "Primary Database",
+      "group": "Data",
+      "tier": 1,
+      "owner": "Data Platform",
+      "slo_percent": 99.95,
+      "purpose": "Primary transactional database cluster",
+      "depends_on": [],
+      "needed_by": [
+        "Auth Service",
+        "Checkout API",
+        "Data Pipeline",
+        "Payments Gateway",
+        "Search"
+      ],
+      "business_services": []
+    },
+    {
+      "name": "Web Storefront",
+      "group": "Customer Experience",
+      "tier": 1,
+      "owner": "Digital Commerce Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Public web storefront and product pages",
+      "depends_on": [
+        "Search",
+        "CDN",
+        "Checkout API",
+        "Load Balancers"
+      ],
+      "needed_by": [],
+      "business_services": [
+        "Online Checkout"
+      ]
+    },
+    {
+      "name": "Mobile Backend",
+      "group": "Customer Experience",
+      "tier": 1,
+      "owner": "Digital Commerce Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Backend services for the iOS and Android apps",
+      "depends_on": [
+        "Auth Service",
+        "Checkout API",
+        "Load Balancers"
+      ],
+      "needed_by": [],
+      "business_services": [
+        "Customer Sign-in and Accounts"
+      ]
+    },
+    {
+      "name": "DNS",
+      "group": "Network & Edge",
+      "tier": 1,
+      "owner": "Network Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Authoritative and recursive DNS",
+      "depends_on": [],
+      "needed_by": [
+        "CDN",
+        "Kubernetes Cluster",
+        "Load Balancers",
+        "VPN Gateway"
+      ],
+      "business_services": []
+    },
+    {
+      "name": "Load Balancers",
+      "group": "Network & Edge",
+      "tier": 1,
+      "owner": "Network Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Public and internal load balancing tier",
+      "depends_on": [
+        "DNS"
+      ],
+      "needed_by": [
+        "Mobile Backend",
+        "Web Storefront"
+      ],
+      "business_services": []
+    },
+    {
+      "name": "CDN",
+      "group": "Network & Edge",
+      "tier": 1,
+      "owner": "Network Engineering",
+      "slo_percent": 99.95,
+      "purpose": "Content delivery network and edge caching",
+      "depends_on": [
+        "DNS"
+      ],
+      "needed_by": [
+        "Web Storefront"
+      ],
+      "business_services": [
+        "Product Search and Discovery"
+      ]
+    },
+    {
+      "name": "Search",
+      "group": "Customer Experience",
+      "tier": 2,
+      "owner": "Digital Commerce Engineering",
+      "slo_percent": 99.9,
+      "purpose": "Product search and catalog discovery",
+      "depends_on": [
+        "Primary Database",
+        "Data Pipeline"
+      ],
+      "needed_by": [
+        "Web Storefront"
+      ],
+      "business_services": [
+        "Product Search and Discovery"
+      ]
+    },
+    {
+      "name": "Message Queue",
+      "group": "Platform",
+      "tier": 2,
+      "owner": "Platform Engineering",
+      "slo_percent": 99.9,
+      "purpose": "Asynchronous messaging between platform services",
+      "depends_on": [
+        "Kubernetes Cluster"
+      ],
+      "needed_by": [
+        "Data Pipeline",
+        "Payments Gateway",
+        "SIEM"
+      ],
+      "business_services": []
+    },
+    {
+      "name": "Kubernetes Cluster",
+      "group": "Platform",
+      "tier": 2,
+      "owner": "Platform Engineering",
+      "slo_percent": 99.9,
+      "purpose": "Shared container platform for production workloads",
+      "depends_on": [
+        "DNS"
+      ],
+      "needed_by": [
+        "CI/CD Pipeline",
+        "Cache Layer",
+        "Message Queue"
+      ],
+      "business_services": [
+        "Release and Delivery"
+      ]
+    },
+    {
+      "name": "Data Pipeline",
+      "group": "Data",
+      "tier": 2,
+      "owner": "Data Platform",
+      "slo_percent": 99.9,
+      "purpose": "Batch and streaming ingestion pipelines",
+      "depends_on": [
+        "Message Queue",
+        "Primary Database"
+      ],
+      "needed_by": [
+        "Search"
+      ],
+      "business_services": [
+        "Product Search and Discovery"
+      ]
+    },
+    {
+      "name": "Cache Layer",
+      "group": "Data",
+      "tier": 2,
+      "owner": "Data Platform",
+      "slo_percent": 99.9,
+      "purpose": "Distributed in-memory cache",
+      "depends_on": [
+        "Kubernetes Cluster"
+      ],
+      "needed_by": [
+        "Auth Service",
+        "Checkout API"
+      ],
+      "business_services": [
+        "Customer Sign-in and Accounts"
+      ]
+    },
+    {
+      "name": "VPN Gateway",
+      "group": "Network & Edge",
+      "tier": 2,
+      "owner": "Network Engineering",
+      "slo_percent": 99.9,
+      "purpose": "Remote access and site-to-site VPN",
+      "depends_on": [
+        "DNS"
+      ],
+      "needed_by": [],
+      "business_services": [
+        "Security Monitoring"
+      ]
+    },
+    {
+      "name": "SIEM",
+      "group": "Security & Ops",
+      "tier": 2,
+      "owner": "Security Operations",
+      "slo_percent": 99.9,
+      "purpose": "Security event collection and correlation",
+      "depends_on": [
+        "Message Queue"
+      ],
+      "needed_by": [
+        "Endpoint Protection"
+      ],
+      "business_services": [
+        "Security Monitoring"
+      ]
+    },
+    {
+      "name": "Endpoint Protection",
+      "group": "Security & Ops",
+      "tier": 3,
+      "owner": "Security Operations",
+      "slo_percent": 99.5,
+      "purpose": "Endpoint detection and response coverage",
+      "depends_on": [
+        "SIEM"
+      ],
+      "needed_by": [],
+      "business_services": [
+        "Security Monitoring"
+      ]
+    },
+    {
+      "name": "CI/CD Pipeline",
+      "group": "Security & Ops",
+      "tier": 3,
+      "owner": "Release Engineering",
+      "slo_percent": 99.5,
+      "purpose": "Build, test and release automation",
+      "depends_on": [
+        "Kubernetes Cluster"
+      ],
+      "needed_by": [],
+      "business_services": [
+        "Release and Delivery"
+      ]
+    }
+  ],
+  "business_services": [
+    {
+      "name": "Online Checkout",
+      "purpose": "Customers can find products, pay and receive an order confirmation.",
+      "built_on": [
+        "Web Storefront",
+        "Checkout API",
+        "Payments Gateway",
+        "Auth Service"
+      ]
+    },
+    {
+      "name": "Customer Sign-in and Accounts",
+      "purpose": "Customers can sign in and manage their account on web and mobile.",
+      "built_on": [
+        "Auth Service",
+        "Mobile Backend",
+        "Cache Layer"
+      ]
+    },
+    {
+      "name": "Product Search and Discovery",
+      "purpose": "Customers can search and browse the catalog quickly.",
+      "built_on": [
+        "Search",
+        "Data Pipeline",
+        "CDN"
+      ]
+    },
+    {
+      "name": "Security Monitoring",
+      "purpose": "Security events are collected, correlated and endpoints are protected.",
+      "built_on": [
+        "SIEM",
+        "Endpoint Protection",
+        "VPN Gateway"
+      ]
+    },
+    {
+      "name": "Release and Delivery",
+      "purpose": "Engineering can build, test and ship changes safely.",
+      "built_on": [
+        "CI/CD Pipeline",
+        "Kubernetes Cluster"
+      ]
+    }
+  ]
+}
