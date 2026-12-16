@@ -70,6 +70,7 @@ data = {
                   "purpose": T.PURPOSE[s], "depends_on": T.DEPS.get(s, []), "needed_by": sorted(dependents.get(s, [])),
                   "business_services": sorted(b for b, (_, sups) in T.BIZ.items() if s in sups)} for s in T.TIER],
     "business_services": [{"name": b, "purpose": d, "built_on": sups} for b, (d, sups) in T.BIZ.items()],
+    "group_business_services": [{"name": T.GROUP_BIZ[g], "group": g, "built_on": ss} for g, ss in T.GROUPS.items()],
 }
 open(os.path.join(out, "topology.json"), "w").write(json.dumps(data, indent=2) + "\n")
 
@@ -78,10 +79,11 @@ svc_rows = "\n".join(f"| {s} | {group_of[s]} | {T.TIER[s]} | {owner_of(s)} | {T.
 blast = "\n".join(
     f"| {s} | {', '.join(sorted(impacted(s))) or '-'} | {', '.join(b for b, (_, sups) in T.BIZ.items() if s in sups or impacted(s) & set(sups)) or '-'} |"
     for s in sorted(T.TIER, key=lambda x: (-len(impacted(x)), x)))
+grp_rows = "\n".join(f"| {T.GROUP_BIZ[g]} | {', '.join(ss)} |" for g, ss in T.GROUPS.items())
 biz_rows = "\n".join(f"| {b} | {d} | {', '.join(sups)} |" for b, (d, sups) in T.BIZ.items())
 readme = f"""# NOC service topology
 
-The service map behind a NOC status board: {len(T.TIER)} services in {len(T.GROUPS)} groups, {sum(len(v) for v in T.DEPS.values())} service-to-service dependencies and {len(T.BIZ)} customer-facing business services built on top of them.
+The service map behind a NOC status board: {len(T.TIER)} services in {len(T.GROUPS)} groups, {sum(len(v) for v in T.DEPS.values())} service-to-service dependencies and {len(T.BIZ)} customer-facing business services built on top of them, plus {len(T.GROUP_BIZ)} group-level roll-ups.
 
 All services, owners and numbers are fictional.
 
@@ -106,6 +108,14 @@ Tier drives the objective, the alert urgency model and the acknowledgement timeo
 |---|---|---|
 {biz_rows}
 
+### Group business services
+
+One roll-up per group, linked straight to the group's services. A status page maps to these.
+
+| Group business service | Built on |
+|---|---|
+{grp_rows}
+
 ## Blast radius
 
 If a service fails, everything that depends on it, directly or through other services, is impacted. Sorted by how far the failure spreads.
@@ -117,7 +127,7 @@ If a service fails, everything that depends on it, directly or through other ser
 ## Files
 
 - `topology.mmd`: the Mermaid source of the diagram.
-- `topology.json`: the same topology as data (services, tiers, owners, dependencies, business services).
+- `topology.json`: the same topology as data (services, tiers, owners, dependencies, business services, group roll-ups).
 - `topology.py` is the single source of truth (pure data). Edit it, then run `python3 export_topology.py .` to regenerate everything above.
 - `export_topology.py` is the generator (standard library only).
 """

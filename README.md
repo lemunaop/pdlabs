@@ -1,6 +1,6 @@
 # NOC service topology
 
-The service map behind a NOC status board: 18 services in 5 groups, 28 service-to-service dependencies and 5 customer-facing business services built on top of them.
+The service map behind a NOC status board: 18 services in 5 groups, 28 service-to-service dependencies and 5 customer-facing business services built on top of them, plus 5 group-level roll-ups.
 
 All services, owners and numbers are fictional.
 
@@ -134,6 +134,18 @@ Tier drives the objective, the alert urgency model and the acknowledgement timeo
 | Security Monitoring | Security events are collected, correlated and endpoints are protected. | SIEM, Endpoint Protection, VPN Gateway |
 | Release and Delivery | Engineering can build, test and ship changes safely. | CI/CD Pipeline, Kubernetes Cluster |
 
+### Group business services
+
+One roll-up per group, linked straight to the group's services. A status page maps to these.
+
+| Group business service | Built on |
+|---|---|
+| Customer Experience | Checkout API, Web Storefront, Search, Mobile Backend |
+| Platform | Auth Service, Payments Gateway, Message Queue, Kubernetes Cluster |
+| Data | Primary Database, Data Pipeline, Cache Layer |
+| Network and Edge | CDN, Load Balancers, DNS, VPN Gateway |
+| Security and Ops | SIEM, Endpoint Protection, CI/CD Pipeline |
+
 ## Blast radius
 
 If a service fails, everything that depends on it, directly or through other services, is impacted. Sorted by how far the failure spreads.
@@ -162,6 +174,6 @@ If a service fails, everything that depends on it, directly or through other ser
 ## Files
 
 - `topology.mmd`: the Mermaid source of the diagram.
-- `topology.json`: the same topology as data (services, tiers, owners, dependencies, business services).
+- `topology.json`: the same topology as data (services, tiers, owners, dependencies, business services, group roll-ups).
 - `topology.py` is the single source of truth (pure data). Edit it, then run `python3 export_topology.py .` to regenerate everything above.
 - `export_topology.py` is the generator (standard library only).

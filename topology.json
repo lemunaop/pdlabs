@@ -360,5 +360,55 @@
         "Kubernetes Cluster"
       ]
     }
+  ],
+  "group_business_services": [
+    {
+      "name": "Customer Experience",
+      "group": "Customer Experience",
+      "built_on": [
+        "Checkout API",
+        "Web Storefront",
+        "Search",
+        "Mobile Backend"
+      ]
+    },
+    {
+      "name": "Platform",
+      "group": "Platform",
+      "built_on": [
+        "Auth Service",
+        "Payments Gateway",
+        "Message Queue",
+        "Kubernetes Cluster"
+      ]
+    },
+    {
+      "name": "Data",
+      "group": "Data",
+      "built_on": [
+        "Primary Database",
+        "Data Pipeline",
+        "Cache Layer"
+      ]
+    },
+    {
+      "name": "Network and Edge",
+      "group": "Network & Edge",
+      "built_on": [
+        "CDN",
+        "Load Balancers",
+        "DNS",
+        "VPN Gateway"
+      ]
+    },
+    {
+      "name": "Security and Ops",
+      "group": "Security & Ops",
+      "built_on": [
+        "SIEM",
+        "Endpoint Protection",
+        "CI/CD Pipeline"
+      ]
+    }
   ]
 }

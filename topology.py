@@ -10,6 +10,9 @@ GROUPS = {
     "Network & Edge": ["CDN", "Load Balancers", "DNS", "VPN Gateway"],
     "Security & Ops": ["SIEM", "Endpoint Protection", "CI/CD Pipeline"],
 }
+# Group-level business services (one per group, linked straight to the group's services). The status page maps to these.
+GROUP_BIZ = {"Customer Experience": "Customer Experience", "Platform": "Platform", "Data": "Data",
+             "Network & Edge": "Network and Edge", "Security & Ops": "Security and Ops"}
 PURPOSE = {
     "Checkout API": "Customer-facing checkout and order submission API", "Web Storefront": "Public web storefront and product pages",
     "Search": "Product search and catalog discovery", "Mobile Backend": "Backend services for the iOS and Android apps",
